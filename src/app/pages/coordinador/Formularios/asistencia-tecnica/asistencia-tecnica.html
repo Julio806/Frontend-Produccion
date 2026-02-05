@@ -1,0 +1,67 @@
+<div class="form-container">
+    <h2 class="titulo">Panel de Vinculación - Asistencia Técnica</h2>
+
+    <section class="card-form" *ngIf="!solicitudSeleccionada">
+        <h3 class="subtitulo">Solicitudes de Productores por Atender</h3>
+        <table class="tabla-asistencia">
+            <thead>
+                <tr>
+                    <th>Solicitante</th>
+                    <th>Ubicación</th>
+                    <th>Problema</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of listaPendientes">
+                    <td>{{ item.nombreSolicitante }}</td>
+                    <td>{{ item.ubicacion }}</td>
+                    <td>{{ item.problemaEspecifico | slice:0:50 }}...</td>
+                    <td><button class="btn-vincular" (click)="seleccionarParaResponder(item)">Atender</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card-form" *ngIf="solicitudSeleccionada">
+        <button (click)="solicitudSeleccionada = null">⬅ Volver a la lista</button>
+        <h3 class="subtitulo">Vincular Institución a: {{ solicitudSeleccionada.nombreSolicitante }}</h3>
+
+        <div class="form-grid">
+            <div class="form-group ancho-50">
+                <label>Tipo de Institución:</label>
+                <select [(ngModel)]="tipoSeleccionado" (change)="cargarCatalogoPorTipo()">
+                    <option value="EMPRESA">Empresa</option>
+                    <option value="GOBIERNO">Gobierno</option>
+                    <option value="ORGANIZACION">Organización</option>
+                </select>
+            </div>
+
+            <div class="form-group ancho-50">
+                <label>A. Institución / Equipo Técnico:</label>
+                <select [(ngModel)]="idInstitucionSeleccionada" (change)="onInstitucionChange()">
+                    <option *ngFor="let inst of listaCatalogo" [value]="inst.id">{{ inst.nombre }}</option>
+                </select>
+            </div>
+
+            <div class="form-group ancho-70">
+                <label>B. Tipo de asistencia:</label>
+                <input type="text" [(ngModel)]="asistencia.tipoAsistencia">
+            </div>
+
+            <div class="form-group full">
+                <label>C. Especialistas disponibles:</label>
+                <textarea rows="2" [(ngModel)]="asistencia.especialistas"></textarea>
+            </div>
+
+            <div class="form-group ancho-50">
+                <label>G. Costos (si aplica):</label>
+                <input type="text" [(ngModel)]="asistencia.costos" placeholder="Ej: Sin costo">
+            </div>
+        </div>
+
+        <div class="contenedor-btn">
+            <button class="btn-guardar" (click)="confirmarVinculacion()">Confirmar Vinculación</button>
+        </div>
+    </section>
+</div>
